@@ -266,13 +266,13 @@
   我们定义有$m^+$个正例有$m^-$个反例，令$D^+$和$D^-$分布表示正反例集合，则排序损失（loss）定义为
   
   
-$$
-\iota _{rank}=\frac{1}{m^++m^-}\sum_{x^+\in D^+}\sum_{x^-\in D^-}(\mathbb{I}((f(x^+)<f(x^-))+\frac{1}{2}\mathbb{I}(f(x^+)=f(x^-)))
-$$
+
+$\iota _{rank}=\frac{1}{m^++m^-}\sum_{x^+\in D^+}\sum_{x^-\in D^-}(\mathbb{I}((f(x^+)<f(x^-))+\frac{1}{2}\mathbb{I}(f(x^+)=f(x^-)))$
+
   		即考虑每一对正反例，若正例的预测值小于反例，则记录为一个罚分，若相等，则记录为0.5个罚分。容易看出: 
-$$
-AUC=1-\iota_{rank}
-$$
+
+$AUC=1-\iota_{rank}$
+
   		即AUC就是正例的f值大于反例的f值的概率，对AUC的解释证明： https://www.alexejgossmann.com/auc/。
 
 - 代价敏感错误率与代价曲线
