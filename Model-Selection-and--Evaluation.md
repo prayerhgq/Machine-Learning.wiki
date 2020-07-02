@@ -391,7 +391,7 @@ AUC=\int_{0}^{1}T(F_0)dF_0 \\
 =\int_{0}^{1}P[\hat{p}(x)\ge F^{-1}(F_0)|y(x)=1]dF_0 \\
 =\int_{0}^{1}P[\hat{p}(x)\ge F^{-1}(F(t))|y(x)=1]\frac{\partial F(t)}{\partial t}\cdot dt \\
 =\int_{0}^{1}P[\hat{p}(x)\ge t | y(x)=1]\cdot P[\hat{p}(x')=t | y(x')=0]dt \\
-=\int_{0}^{1}P[\hat{p}(x)\ge \hat{p}(x') \& \hat{p}(x')=t |y(x)=1 \& y(x')=0]dt \\
+=\int_{0}^{1}P[\hat{p}(x)\ge \hat{p}(x')\& \hat{p}(x')=t |y(x)=1 \& y(x')=0]dt \\
 =P[\hat{p}(x)>=\hat{p}(x')|g(x)=1 \& g(x')=0]\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;
 $$
 So we find the meaning of AUC is the probability of $\hat{p}(x)>\hat{p}(x')$.
