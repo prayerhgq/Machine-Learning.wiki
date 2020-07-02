@@ -265,8 +265,6 @@
 
   我们定义有$m^+$个正例有$m^-$个反例，令$D^+$和$D^-$分布表示正反例集合，则排序损失（loss）定义为
   
-  
-
 $\iota _{rank}=\frac{1}{m^++m^-}\sum_{x^+\in D^+}\sum_{x^-\in D^-}(\mathbb{I}((f(x^+)<f(x^-))+\frac{1}{2}\mathbb{I}(f(x^+)=f(x^-)))$
 
   		即考虑每一对正反例，若正例的预测值小于反例，则记录为一个罚分，若相等，则记录为0.5个罚分。容易看出: 
@@ -388,7 +386,7 @@ $$
 AUC=\int_{0}^{1}T(F_0)dF_0 \\
 =\int_{0}^{1}P[\hat{p}(x)\ge F^{-1}(F_0)|y(x)=1]dF_0 \\
 =\int_{0}^{1}P[\hat{p}(x)\ge F^{-1}(F(t))|y(x)=1]\frac{\partial F(t)}{\partial t}\cdot dt \\
-=\int_{0}^{1}P[\hat{p}(x)\ge t | y(x)=1]\cdot P[\hat{p}(x')=t | y(x')=0]dt \\
+=\int_{0}^{1}P[\hat{p}(x)\ge t | y(x)=1]\cdot P[\hat{p}(x')=t | y(x')=0]dt 
 
 $$
 So we find the meaning of AUC is the probability of $\hat{p}(x)>\hat{p}(x')$.
