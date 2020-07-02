@@ -265,7 +265,7 @@
 
   我们定义有$m^+$个正例有$m^-$个反例，令$D^+$和$D^-$分布表示正反例集合，则排序损失（loss）定义为
   
-$\iota _{rank}=\frac{1}{m^++m^-}\sum_{x^+\in D^+}\sum_{x^-\in D^-}(\mathbb{I}((f(x^+)<f(x^-))+\frac{1}{2}\mathbb{I}(f(x^+)=f(x^-)))$
+<a href="https://www.codecogs.com/eqnedit.php?latex=\iota&space;_{rank}=\frac{1}{m^&plus;&plus;m^-}\sum_{x^&plus;\in&space;D^&plus;}\sum_{x^-\in&space;D^-}(\mathbb{I}((f(x^&plus;)<f(x^-))&plus;\frac{1}{2}\mathbb{I}(f(x^&plus;)=f(x^-)))" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\iota&space;_{rank}=\frac{1}{m^&plus;&plus;m^-}\sum_{x^&plus;\in&space;D^&plus;}\sum_{x^-\in&space;D^-}(\mathbb{I}((f(x^&plus;)<f(x^-))&plus;\frac{1}{2}\mathbb{I}(f(x^&plus;)=f(x^-)))" title="\iota _{rank}=\frac{1}{m^++m^-}\sum_{x^+\in D^+}\sum_{x^-\in D^-}(\mathbb{I}((f(x^+)<f(x^-))+\frac{1}{2}\mathbb{I}(f(x^+)=f(x^-)))" /></a>
 
   		即考虑每一对正反例，若正例的预测值小于反例，则记录为一个罚分，若相等，则记录为0.5个罚分。容易看出: 
 
