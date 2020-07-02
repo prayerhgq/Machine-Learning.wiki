@@ -23,7 +23,7 @@
 
 - 交叉验证法（cross validation）
 
-  把数据集分为k个大小相似的互斥子集，即$D=D_1 \cup D_2 \cup ... \cup D_k,D_i \cap D_j=\varnothing(i\ne j)$。每个$D_i$都尽可能的保持数据分布的一致性，即从D中通过分层采样得到。 然后每次k-1个子集的并集作为训练集，余下的作为测试集。这样就可以进行k次训练和测试，最终返回他们的平均值。 交叉验证法的k次影响了最终的结果，叫做k折交叉验证，k最常用的取值是10，叫做10折交叉验证。 
+  把数据集分为k个大小相似的互斥子集，即$D=D_1 \cup D_2 \cup ... \cup D_k,D_i \cap D_j=\emptyset(i\ne j)$。每个$D_i$都尽可能的保持数据分布的一致性，即从D中通过分层采样得到。 然后每次k-1个子集的并集作为训练集，余下的作为测试集。这样就可以进行k次训练和测试，最终返回他们的平均值。 交叉验证法的k次影响了最终的结果，叫做k折交叉验证，k最常用的取值是10，叫做10折交叉验证。 
 
   与留出法一样，分成k个子集有多少方法，一般我们会重复p次，叫做p次k折交叉验证结果的均值。 
 
@@ -264,14 +264,18 @@
   即梯形的面积的累加。 
 
   我们定义有$m^+$个正例有$m^-$个反例，令$D^+$和$D^-$分布表示正反例集合，则排序损失（loss）定义为
+  
+  
 $$
   \iota _{rank}=\frac{1}{m^++m^-}\sum_{x^+\in D^+}\sum_{x^-\in D^-}(\mathbb{I}((f(x^+)<f(x^-))+\frac{1}{2}\mathbb{I}(f(x^+)=f(x^-)))
 $$
-  即考虑每一对正反例，若正例的预测值小于反例，则记录为一个罚分，若相等，则记录为0.5个罚分。***容易看出$\iota_{rank} $对应的是ROC曲线之上的面积（这点我还没想通）***，所以有： 
+  		即考虑每一对正反例，若正例的预测值小于反例，则记录为一个罚分，若相等，则记录为0.5个罚分。容易看出            
+
+$\iota_{rank} $对应的是ROC曲线之上的面积，所以有： 
 $$
-  AUC=1-\iota_{rank}
+AUC=1-\iota_{rank}
 $$
-  即AUC就是正例的f值大于反例的f值的概率，对AUC的解释证明： https://www.alexejgossmann.com/auc/。
+  		即AUC就是正例的f值大于反例的f值的概率，对AUC的解释证明： https://www.alexejgossmann.com/auc/。
 
 - 代价敏感错误率与代价曲线
 
@@ -340,7 +344,7 @@ $$
   $$
   err(p)=inf_{(FNR,FPR)\in \mathbb{O}} \quad FNR \cdot p+FPR\cdot (1-p)
   $$
-  这里，$\mathbb{O}$指的是一个模型对应的所有（FNR，FPR）的集合，即 CC 空间中所有线段的端点。inf操作对应了寻找下包络线。
+  这里，$\mathbb{O}$指的是一个模型对应的所有（FNR，FPR）的集合，即 CC 空间中所有线段的端点。inf操作对应了寻 找下包络线。
 
   <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200630162758385.png" alt="image-20200630162758385" style="zoom:67%;" />
 
@@ -370,7 +374,7 @@ $$
 
 ### 4 Probabilistic interpretation（AUC）
 
-As above, assume that we are looking at a dataset where we want to distinguish data points of *type 0* from those of *type 1*. Consider a classification algorithm that assigns to a random observation $x\in \mathbb{R}^p$ a score (or probability) $\hat{p}(x)\in [0,1]$ signifying membership in *class 1*. If the final classification between *class 1* and *class 0* is determined by a decision threshold $t \in [0,1]$, then the *true positive rate* (a.k.a. *sensitivity* or *recall*) can be written as a conditional probability：
+As above, assume that we are looking at a dataset where we want to distinguish data points of *type 0* from those of *type 1*. Consider a classification algorithm that assigns to a random observation $x\in \mathbb{R}^p$ a score (or probability) $\hat{p}(x)\in [0,1]$  signifying membership in *class 1*. If the final classification between *class 1* and *class 0* is determined by a decision threshold $t \in [0,1]$, then the *true positive rate* (a.k.a. *sensitivity* or *recall*) can be written as a conditional probability：
 $$
 T(t):=P[\hat{p}(x)\ge t \;| \;x \;belongs \; to \; class \; 1]
 $$
@@ -381,7 +385,7 @@ $$
 
 For brevity of nation let's say $y(x)=1$ instead of "x belongs to class 1", and $y(x)=0$ instead of "x doesn't belong to class 1". 
 
-The ROC curve simply plots $T(t)$ against $F(t)$ while varing t from 0 to 1.Thus, if we view T as a function of F,the AUC can be rewritten as follows:
+The ROC curve simply plots $T(t)$ against $F(t)$ while varying t from 0 to 1.Thus, if we view T as a function of F,the AUC can be rewritten as follows:
 $$
 AUC=\int_{0}^{1}T(F_0)dF_0 \\
 =\int_{0}^{1}P[\hat{p}(x)\ge F^{-1}(F_0)|y(x)=1]dF_0 \\
@@ -390,7 +394,7 @@ AUC=\int_{0}^{1}T(F_0)dF_0 \\
 =\int_{0}^{1}P[\hat{p}(x)\ge \hat{p}(x') \& \hat{p}(x')=t |y(x)=1 \& y(x')=0]dt \\
 =P[\hat{p}(x)>=\hat{p}(x')|g(x)=1 \& g(x')=0]\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;
 $$
-So we find the meaning of AUC is the probalility of $\hat{p}(x)>\hat{p}(x')$.
+So we find the meaning of AUC is the probability of $\hat{p}(x)>\hat{p}(x')$.
 
 ### 5 比较检验
 
@@ -398,9 +402,9 @@ So we find the meaning of AUC is the probalility of $\hat{p}(x)>\hat{p}(x')$.
 
 2. 假设检验
 
-   假设检验中的假设是对学习器泛化错误率分布的某种判断和猜想，例如$\xi=\xi_0$。现实任务中我们并不知道学习器的泛化错误率，只能知道测试错误率$\hat{\xi}$。泛化错误率和测试错误率未必相同，但在直观上，二者接近的可能性比较大。 
+   假设检验中的假设是对学习器泛化错误率分布的某种判断和猜想，例如$\xi=\xi_0$。现实任务 中我们并不知道学习器的泛化错误率，只能知道测试错误率$\hat{\xi}$。泛化错误率和测试错误率未必相同，但在直观上，二者接近的可能性比较大。  
 
-   泛化错误率$\xi$的学习器在一个样本上犯错的概率是$\xi$，测试错误率$\hat{\xi}$意味着在m个测试样本中恰有$\hat{\xi}\times m$个被误分类。假定测试样本从样本总体分布中独立采样得到，那么泛化错误率是$\xi$的学习器将其中m'个样本错误分类，其余样本全部都分类正确的概率是$\binom{m}{m'}\xi^{m'}(1-\xi)^{m-m'}$。 由此可估算出其恰将$\hat{\xi}\times m$个样本误分类的概率如下： 
+   泛化错误率$\xi$的学习器在一个样本上犯错的概率是$\xi$，测试错误率$\hat{\xi}$意味着在m个测试样本中恰有 $\hat{\xi}\times m$个被误分类。假定测试样本从样本总体分布中独立采样得到，那么泛化错误率是$\xi$的学习器将其中m'个样本错误分类，其余样本全部都分类正确的概率是$\binom{m}{m'}\xi^{m'}(1-\xi)^{m-m'}$。 由此可估算出其恰将$\hat{\xi}\times m$个样本误分类的概率如下： 
    $$
    P(\hat{\xi};\xi)=\binom{m}{\hat{\xi}\times m}\xi^{\hat{\xi}\times m}(1-\xi)^{m-\hat{\xi}\times m}
    $$
@@ -408,7 +412,7 @@ So we find the meaning of AUC is the probalility of $\hat{p}(x)>\hat{p}(x')$.
    $$
    \frac{\partial P(\hat{\xi};\xi)}{\partial \xi}=0
    $$
-   可以在$\xi=\hat{\xi}$时$P(\hat{\xi};\xi)$最大，$|\xi -\hat{\xi}|$增大时，P会减小。 这符合二项分布（binomial），若$\xi=0.3$，则10个样本中测得3个被误分类的概率最大。 
+   可以在$\xi=\hat{\xi}$时$P(\hat{\xi};\xi)$最大，$|\xi -\hat{\xi}|$增大时，P会减小。 这符合二项分布（binomial），若 $\xi=0.3$，则10个样本中测得3个被误分类的概率最大。 
 
    <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200630210033788.png" alt="image-20200630210033788" style="zoom:50%;" />
 
