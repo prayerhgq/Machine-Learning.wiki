@@ -118,7 +118,7 @@
 
   ps：我们自己也用python画了一张，但是感觉好丑： 
   
-  <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200624152705592.png" alt="image-20200624152705592" style="zoom: 67%;" />
+![](https://ftp.bmp.ovh/imgs/2020/07/1d4fcd86552de401.png)
   
   附录python代码： 
   
@@ -182,7 +182,7 @@
 
   我用python画了一个图：  
 
-  <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200625005232034.png" alt="image-20200625005232034" style="zoom:67%;" />
+ ![](https://ftp.bmp.ovh/imgs/2020/07/50865d799d1a620f.png)
 
   ```python
   import matplotlib.pyplot as plt
@@ -209,7 +209,7 @@
 
   我们python随机模拟了50个测试样例，得到了如下的图： 
 
-  <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200627201400600.png" alt="image-20200627201400600" style="zoom: 67%;" />
+  ![](https://ftp.bmp.ovh/imgs/2020/07/d3ea3d4293ad77e7.png)
 
   附录python代码：  
 
@@ -344,7 +344,7 @@ $$
   $$
   这里，$\mathbb{O}$指的是一个模型对应的所有（FNR，FPR）的集合，即 CC 空间中所有线段的端点。inf操作对应了寻 找下包络线。
 
-  <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200630162758385.png" alt="image-20200630162758385" style="zoom:67%;" />
+  ![](https://ftp.bmp.ovh/imgs/2020/07/417f87f4ea466a81.png)
 
   用python画一个图，附录代码： 
 
@@ -368,7 +368,7 @@ $$
   
   还有一副是神奇的海螺： 
   
-  <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200630165211006.png" alt="image-20200630165211006" style="zoom: 33%;" />
+  ![](https://ftp.bmp.ovh/imgs/2020/07/7c5d27234915b00b.png)
 
 ### 4 Probabilistic interpretation（AUC）
 
@@ -412,7 +412,7 @@ So we find the meaning of AUC is the probability of $\hat{p}(x)>\hat{p}(x')$.
    $$
    可以在$\xi=\hat{\xi}$时$P(\hat{\xi};\xi)$最大，$|\xi -\hat{\xi}|$增大时，P会减小。 这符合二项分布（binomial），若 $\xi=0.3$，则10个样本中测得3个被误分类的概率最大。 
 
-   <img src="C:\Users\X1 Carbon\AppData\Roaming\Typora\typora-user-images\image-20200630210033788.png" alt="image-20200630210033788" style="zoom:50%;" />
+   ![](https://ftp.bmp.ovh/imgs/2020/07/ecde38985e1fd629.png)
 
    python代码：
 
